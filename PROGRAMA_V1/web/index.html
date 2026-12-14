@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VA · Vendedor Assistente</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="app">
+  <header class="topo">
+    <div class="marca"><i>VA</i><span>Vendedor Assistente <small id="nome-loja"></small></span></div>
+    <span class="esp"></span>
+    <input class="busca-geral" id="busca-geral" type="search" placeholder="Procurar cliente, produto ou pergunta… (Ctrl+K)">
+    <button class="b" id="bt-tour" data-acao="tour">❓ Passo a passo</button>
+    <button class="b" id="bt-manual" data-acao="manual">📄 Manual</button>
+    <button class="b" id="bt-tam" data-acao="tamanho" title="Texto maior">A+</button>
+  </header>
+  <button class="faixa" id="faixa" data-acao="ir-perguntas">
+    <span>💬</span><span id="faixa-txt">perguntas esperando você</span><span class="rel" id="faixa-rel"></span>
+    <span class="ir">Responder agora</span>
+  </button>
+  <nav class="lateral" id="lateral"></nav>
+  <main class="tela" id="tela"></main>
+</div>
+<div id="avisos"></div>
+<script src="app.js"></script>
+<script src="t_gerente.js"></script>
+<script src="t_perguntas.js"></script>
+<script src="t_clientes.js"></script>
+<script src="t_estoque.js"></script>
+<script src="t_cadastro.js"></script>
+<script src="t_mercado.js"></script>
+<script src="t_loja.js"></script>
+<script src="t_especialistas.js"></script>
+<script src="tour.js"></script>
+<script src="tour_va.js"></script>
+<script>VA.iniciar();</script>
+</body>
+</html>
