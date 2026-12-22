@@ -295,6 +295,10 @@ class ProgramaVA(Programa):
                          'ON CONFLICT(palavra,categoria) DO UPDATE SET peso=peso+1', (w, categoria))
 
     # ---- produtos
+    def a_consulta_tecnica_lab(self, d):
+        from va.consulta_tecnica_lab import consulta
+        return consulta(d)
+
     def a_estoque(self, d):
         return AG.estoque_resumo(self.b)
 

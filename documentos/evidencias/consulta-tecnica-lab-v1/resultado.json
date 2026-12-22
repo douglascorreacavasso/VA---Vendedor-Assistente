@@ -1,0 +1,63 @@
+{
+  "treino_frases": 8,
+  "holdout_catalogos": 4,
+  "holdout_consultas": 8,
+  "baseline_simples": 8,
+  "candidato": 8,
+  "linhas": [
+    {
+      "catalogo": 0,
+      "intencao": "estoque",
+      "baseline": true,
+      "candidato": true
+    },
+    {
+      "catalogo": 0,
+      "intencao": "catalogo",
+      "baseline": true,
+      "candidato": true
+    },
+    {
+      "catalogo": 1,
+      "intencao": "estoque",
+      "baseline": true,
+      "candidato": true
+    },
+    {
+      "catalogo": 1,
+      "intencao": "catalogo",
+      "baseline": true,
+      "candidato": true
+    },
+    {
+      "catalogo": 2,
+      "intencao": "estoque",
+      "baseline": true,
+      "candidato": true
+    },
+    {
+      "catalogo": 2,
+      "intencao": "catalogo",
+      "baseline": true,
+      "candidato": true
+    },
+    {
+      "catalogo": 3,
+      "intencao": "estoque",
+      "baseline": true,
+      "candidato": true
+    },
+    {
+      "catalogo": 3,
+      "intencao": "catalogo",
+      "baseline": true,
+      "candidato": true
+    }
+  ],
+  "sem_stock_real": true,
+  "sem_execucao": true,
+  "sem_cliente": true,
+  "guarda_nativa_cliente_preservada": true,
+  "sku_ambiguo_abstem": true,
+  "transport": "dispatch ProgramaVA real, shell nucleo_app ausente substituído apenas no teste"
+}

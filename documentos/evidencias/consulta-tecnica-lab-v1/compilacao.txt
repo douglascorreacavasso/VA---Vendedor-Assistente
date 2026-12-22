@@ -1,0 +1,15 @@
+OK sintaxe: PROGRAMA_V1/main.py
+OK sintaxe: PROGRAMA_V1/va/shopee.py
+OK sintaxe: PROGRAMA_V1/va/consulta_tecnica_lab.py
+OK sintaxe: PROGRAMA_V1/va/respostas.py
+OK sintaxe: PROGRAMA_V1/va/rede.py
+OK sintaxe: PROGRAMA_V1/va/midia.py
+OK sintaxe: PROGRAMA_V1/va/marketing.py
+OK sintaxe: PROGRAMA_V1/va/central.py
+OK sintaxe: PROGRAMA_V1/va/catalogo.py
+OK sintaxe: PROGRAMA_V1/va/banco.py
+OK sintaxe: PROGRAMA_V1/va/aula.py
+OK sintaxe: PROGRAMA_V1/va/anatel.py
+OK sintaxe: PROGRAMA_V1/va/agentes.py
+OK sintaxe: PROGRAMA_V1/va/__init__.py
+OK sintaxe: PROGRAMA_V1/testes/teste_consulta_tecnica_lab.py
