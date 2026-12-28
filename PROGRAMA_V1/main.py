@@ -36,11 +36,12 @@ from va import midia as MD  # noqa: E402
 from va import respostas as RS  # noqa: E402
 from va import shopee as SH  # noqa: E402
 from va import catalogo as CT  # noqa: E402
+from va import cain_catalogo as CAIN  # noqa: E402
 from va.banco import Banco, agora, hoje  # noqa: E402
 from va.central import CentralEspecialistas  # noqa: E402
 
 PORTA = int(os.environ.get('VA_PORTA', '47890'))
-VERSAO = '1.0'
+VERSAO = '1.0.1'
 CFG_LIVRE = {'texto_envio', 'saudacao', 'despedida', 'margem_alvo', 'cotacao_dolar', 'prazo_paraguai', 'prazo_aliexpress', 'saldo_inicial',
              'sites', 'shopee', 'nome_loja', 'link_loja', 'baixar_estoque_ao_vender', 'vigia_ocioso', 'anatel_url', 'visual'}
 SEGREDOS = ('partner_key', 'access_token', 'refresh_token')
@@ -281,6 +282,16 @@ class ProgramaVA(Programa):
         apr = [(r['palavra'], r['categoria'], r['peso']) for r in self.b.q('SELECT * FROM categorias_aprendidas')]
         tipo, cats, anat, motivos = CT.sugerir(d.get('titulo', ''), apr)
         return {'tipo': tipo, 'categorias': cats, 'precisa_anatel': anat, 'motivos': motivos}
+
+    def a_cain_ficha(self, d):
+        if self.b_aula is not None and self.b is self.b_aula:
+            return {'estado': 'modo_aula', 'alternativas': [], 'salvo': False}
+        return CAIN.propose(self.dados, d.get('fatos'), d.get('minimo'), d.get('maximo'))
+
+    def a_cain_ficha_feedback(self, d):
+        if self.b_aula is not None and self.b is self.b_aula:
+            raise ValueError('Modo Aula não grava experiência.')
+        return CAIN.feedback(self.dados, d.get('receipt'), d.get('aceitou'))
 
     def a_procurar_categoria(self, d):
         extras = [r['categoria'] for r in self.b.q('SELECT DISTINCT categoria FROM categorias_aprendidas')]
