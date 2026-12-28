@@ -436,6 +436,33 @@ VA.telas.cadastro = {
       const falta = this.faltando(d);
       document.getElementById('falta').innerHTML = falta.length ? '⚠ Falta para os sites escolhidos: ' + falta.map(f => f[1]).join(', ') : '';
       if (falta.length) {
+        // Falta de comprimento de descrição não autoriza inventar fatos ou vender.
+        // CAIN usa exclusivamente campos de catálogo e nunca salva nem envia.
+        const L=this.limitesSites();
+        if(d.descricao.length<L.descMin && Number.isFinite(L.descMin) && Number.isFinite(L.descMax)) {
+          try {
+            const attrs={};for(const k of ['cor','material','medidas_produto','capacidade']) if(typeof d.atributos[k]==='string' && d.atributos[k].trim())attrs[k]=d.atributos[k];
+            const fatos={titulo:d.titulo,descricao:d.descricao,categoria:d.categoria,marca:d.marca,modelo:d.modelo,sem_marca:d.sem_marca,atributos:attrs};
+            const snapshot=JSON.stringify(fatos);
+            const r=await VA.api('cain_ficha',{fatos,minimo:L.descMin,maximo:L.descMax});
+            const prop=r.alternativas?.[0];
+            if(prop) {
+              const current=this.coletar(), curattrs={};
+              for(const k of ['cor','material','medidas_produto','capacidade']) if(typeof current.atributos[k]==='string'&&current.atributos[k].trim())curattrs[k]=current.atributos[k];
+              const now={titulo:current.titulo,descricao:current.descricao,categoria:current.categoria,marca:current.marca,modelo:current.modelo,sem_marca:current.sem_marca,atributos:curattrs};
+              if(JSON.stringify(now)!==snapshot){VA.toast('O cadastro mudou. Revise antes de tentar novamente.');return;}
+              if(await VA.confirmar('CAIN R24 — proposta factual de rascunho (nenhum produto salvo):\n'+prop.descricao,'Aplicar somente ao formulário')){
+                const after=this.coletar(), al=this.limitesSites(), aattrs={};
+                for(const k of ['cor','material','medidas_produto','capacidade']) if(typeof after.atributos[k]==='string'&&after.atributos[k].trim())aattrs[k]=after.atributos[k];
+                const afinal={titulo:after.titulo,descricao:after.descricao,categoria:after.categoria,marca:after.marca,modelo:after.modelo,sem_marca:after.sem_marca,atributos:aattrs};
+                if(JSON.stringify(afinal)!==snapshot||al.descMin!==L.descMin||al.descMax!==L.descMax){VA.toast('Cadastro mudou. Consulte novamente.');return;}
+                document.getElementById('f-descricao').value=prop.descricao;Cad.sujo=true;this.contadores();
+                try{await VA.api('cain_ficha_feedback',{receipt:prop.receipt,aceitou:true});}catch(e){VA.toast('Proposta aplicada; memória CAIN indisponível.');}
+                VA.toast('Rascunho aplicado. Revise e salve manualmente.','ok');return;
+              }
+            }
+          } catch(e) { /* baseline de rascunho preservado se CAIN falhar */ }
+        }
         const el = document.querySelector(falta[0][0]); VA.pulsar(el); el && el.focus && el.focus();
         if (!await VA.confirmar(`Falta: ${falta.map(f => f[1]).join(', ')}. Salvar como rascunho por enquanto?`, 'Salvar como rascunho')) return;
         status = 'rascunho';

@@ -1,0 +1,27 @@
+name: VA CAIN R24 local catalog
+on:
+  push:
+    branches: ['candidate/va-cain-r24-*']
+  pull_request:
+    paths: ['PROGRAMA_V1/va/cain24/**', 'PROGRAMA_V1/va/cain_catalogo.py', 'PROGRAMA_V1/web/t_cadastro.js', '.github/workflows/cain24.yml']
+permissions:
+  contents: read
+jobs:
+  local:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -c "import pathlib,json,hashlib; p=pathlib.Path('PROGRAMA_V1/va/cain24'); m=json.loads((p/'MANIFEST.json').read_text(encoding='utf-8')); assert all(hashlib.sha256((p/n).read_bytes()).hexdigest()==h for n,h in m.items()); print(len(m))"
+      - run: python PROGRAMA_V1/testes/teste_cain_catalogo.py
+      - run: node PROGRAMA_V1/testes/teste_cain_cadastro.cjs PROGRAMA_V1/web/t_cadastro.js
+

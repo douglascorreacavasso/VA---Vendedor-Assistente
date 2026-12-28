@@ -1,0 +1,46 @@
+{
+  "repo": {
+    "kind": "REPO",
+    "native_dispatch": true,
+    "startup_not_run_by_design": true,
+    "fields_preserved": 8,
+    "alternatives": 3,
+    "min": 100,
+    "lengths": [
+      173,
+      180,
+      188
+    ],
+    "host_db_hashes_exact": true,
+    "graph_restart": true,
+    "mode_aula_abstained": true,
+    "products_delta": 0,
+    "orders_delta": 0,
+    "GEP_directory_not_created": true,
+    "ui_real_JS_function_fixture": true
+  },
+  "local_replica": {
+    "kind": "LOCAL",
+    "native_dispatch": true,
+    "startup_not_run_by_design": true,
+    "fields_preserved": 8,
+    "alternatives": 3,
+    "min": 100,
+    "lengths": [
+      173,
+      180,
+      188
+    ],
+    "host_db_hashes_exact": true,
+    "graph_restart": true,
+    "mode_aula_abstained": true,
+    "products_delta": 0,
+    "orders_delta": 0,
+    "GEP_directory_not_created": true,
+    "ui_real_JS_function_fixture": true
+  },
+  "unit_tests": 3,
+  "js_guard_tests": 2,
+  "no_installation_registered": true,
+  "no_live_GEP_startup": true
+}
