@@ -193,7 +193,7 @@ VA.telas.config = {
       const s = {}; el.querySelectorAll('[data-s]').forEach(i => { const [k, campo] = i.dataset.s.split('.'); (s[k] = s[k] || {})[campo] = VA.num(i.value); });
       await VA.api('config_gravar', {valores: {sites: s}}).catch(VA.erro); VA.cat = null; VA.toast('Regras salvas.', 'ok');
     };
-    $('#d-backup').onclick = async () => { const r = await VA.api('backup').catch(VA.erro); r && VA.toast('Cópia salva: ' + r.arquivo, 'ok'); };
+    $('#d-backup').onclick = async () => { const r = await VA.api('backup').catch(VA.erro); r && VA.toast('Cópia salva: ' + r.arquivo + (r.restauracao_testada === false ? ' · ATENÇÃO: a cópia não passou no teste de restauração' : ' · restauração testada ✓'), r.restauracao_testada === false ? 'erro' : 'ok'); };
     $('#d-pasta').onclick = () => VA.api('abrir_pasta', {qual: 'saida'}).catch(VA.erro);
     el.onclick = async e => { const b = e.target.closest('[data-fila]'); if (b) { await VA.api('fila_feito', {id: +b.dataset.fila}); VA.ir('config'); } };
   }

@@ -20,6 +20,7 @@ from . import anatel as AN
 from . import marketing as MK
 from . import rede
 from .banco import agora
+from .uso_do_grafo import UsoDoGrafo
 
 
 ESPECIALISTAS = {
@@ -53,6 +54,8 @@ class CentralEspecialistas:
         self.banco = programa.b_real
         self.grafos = {}
         self.trava_grafos = threading.RLock()
+        # grafo local ao lado do banco da loja: vale em qualquer PC, com ou sem o disco E:
+        self.uso = UsoDoGrafo(os.path.join(programa.dados, 'grafo-aprendizado.sqlite'), 'VA')
 
     def iniciar(self, objetivo, produto_id=None, origem='gerente'):
         objetivo = ' '.join(str(objetivo or '').split())[:300]
@@ -86,10 +89,15 @@ class CentralEspecialistas:
         out = []
         with self.trava_grafos:
             atuais = dict(self.grafos)
+        try:
+            local = {s['acao']: s for s in self.uso.sugerir('missao', len(ESPECIALISTAS))}
+        except Exception:
+            local = {}
         for ident, (nome, _) in ESPECIALISTAS.items():
             g = atuais.get(ident)
+            feito = local.get('especialista:' + ident, {})
             item = {'id': ident, 'nome': nome, 'estado': 'aguardando primeira execução',
-                    'arquivo': f'E:\\NERAEL_GEP\\va_{ident}.gep.sqlite'}
+                    'arquivo': f'E:\\NERAEL_GEP\\va_{ident}.gep.sqlite', 'acertos': feito.get('acertos', 0), 'erros': feito.get('erros', 0)}
             if g:
                 item.update({'estado': 'ligado' if g.ok else 'iniciando' if not g.erro else 'erro', 'erro': g.erro, 'arquivo': g.caminho})
                 if g.ok:
@@ -173,9 +181,11 @@ class CentralEspecialistas:
             saida = _curto(self._especialista(ident, contexto))
             b.atualizar('execucoes_especialistas', ex['id'], {'estado': 'concluido', 'saida': saida, 'concluido': agora()})
             self._guardar_insumo(mid, ident, 'resultado', ESPECIALISTAS[ident][0], saida)
+            self.uso.passo('especialista:' + ident, True, origem='missao', destino='concluido')
             self._aprender(ident, contexto['missao'], saida)
             return saida
         except Exception as e:
+            self.uso.passo('especialista:' + ident, False, origem='missao', destino=type(e).__name__)
             erro = f'{type(e).__name__}: {e}'
             b.atualizar('execucoes_especialistas', ex['id'], {'estado': 'erro', 'erro': erro, 'concluido': agora()})
             raise
